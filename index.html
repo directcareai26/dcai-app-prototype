@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2c0442">
+<title>DirectCare — App Prototype</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overscroll-behavior:none}
+body{font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;background:#2c0442;display:flex;justify-content:center}
+#app{width:100%;max-width:430px;height:100dvh;position:relative;background:#FBF9FD;overflow:hidden}
+.scr{position:absolute;inset:0;display:none;background:#FBF9FD;color:#1a1a1a;overflow:hidden}
+.scr.on{display:block}
+.hot{cursor:pointer}
+.bnav{position:absolute;bottom:0;left:0;right:0;height:calc(58px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid #E2D5EC;display:flex;align-items:center;justify-content:space-around}
+.bnav svg{width:24px;height:24px;stroke:#B9B3C1;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bnav .plus{width:44px;height:30px;border-radius:9px;background:#510a79;display:flex;align-items:center;justify-content:center}
+.bnav .plus svg{stroke:#fff}
+.cta{background:#510a79;color:#fff;border-radius:999px;text-align:center;font-size:16px;font-weight:600;padding:16px 0;cursor:pointer}
+.ghost{border:1.5px solid #510a79;color:#510a79;border-radius:999px;text-align:center;font-size:16px;font-weight:600;padding:15px 0;cursor:pointer}
+.card{background:#fff;border:1px solid #E2D5EC;border-radius:16px}
+.av{border-radius:50%;background:#d8aeef;color:#510a79;display:flex;align-items:center;justify-content:center;font-weight:600}
+.vb{display:inline-flex;width:16px;height:16px;border-radius:50%;background:#179203;color:#fff;align-items:center;justify-content:center;font-size:10px;vertical-align:-2px}
+.muted{color:#8A8693}
+.pad{padding:calc(54px + env(safe-area-inset-top)) 20px 0}
+.back{position:absolute;top:calc(50px + env(safe-area-inset-top));left:16px;font-size:26px;color:#1a1a1a;line-height:1}
+.ttl{text-align:center;font-size:16px;font-weight:600;padding-top:calc(52px + env(safe-area-inset-top))}
+</style>
+</head>
+<body>
+<div id="app">
+
+<div class="scr on" data-s="onboard" style="background:#2c0442;color:#fff">
+  <div class="hot" data-go="feed" style="position:absolute;top:calc(20px + env(safe-area-inset-top));right:20px;border:1px solid rgba(255,255,255,0.5);border-radius:999px;padding:6px 18px;font-size:13px">Skip</div>
+  <div style="display:flex;justify-content:center;margin-top:28vh"><div style="width:88px;height:88px;border-radius:50%;border:2px solid #510a79;display:flex;align-items:center;justify-content:center;font-size:34px;color:#cc6ce5">&#9654;</div></div>
+  <p style="text-align:center;font-size:12px;color:#8E6AA8;margin-top:14px">full-bleed intro video</p>
+  <div style="position:absolute;left:24px;right:24px;bottom:calc(36px + env(safe-area-inset-bottom))">
+    <p style="font-size:30px;font-weight:700">Ask. Learn. Grow.</p>
+    <p style="font-size:15px;color:#d8aeef;line-height:1.5;margin:10px 0 20px">Post a question and get video answers from verified professionals — fast.</p>
+    <div style="display:flex;gap:6px;margin-bottom:22px"><span style="width:22px;height:6px;border-radius:3px;background:#cc6ce5"></span><span style="width:6px;height:6px;border-radius:50%;background:#510a79"></span><span style="width:6px;height:6px;border-radius:50%;background:#510a79"></span></div>
+    <div class="cta hot" data-go="login" style="background:#fff;color:#2c0442">Continue</div>
+  </div>
+</div>
+
+<div class="scr" data-s="login">
+  <div class="pad">
+    <p style="font-size:28px;font-weight:700;color:#2c0442">Welcome back</p>
+    <p class="muted" style="font-size:14px;margin:8px 0 28px">Log in to keep learning from professionals</p>
+    <div class="card" style="padding:17px 16px;font-size:15px;color:#8A8693;margin-bottom:12px">Email address</div>
+    <div class="card" style="padding:17px 16px;font-size:15px;color:#8A8693;margin-bottom:10px">Password</div>
+    <p style="font-size:13px;color:#853fac;margin:0 0 24px;font-weight:600">Forgot password?</p>
+    <div class="cta hot" data-go="feed">Log in</div>
+    <p class="muted" style="text-align:center;font-size:12px;margin:20px 0">— or —</p>
+    <div class="card" style="padding:15px 0;text-align:center;font-size:15px;margin-bottom:10px">Continue with Apple</div>
+    <div class="card" style="padding:15px 0;text-align:center;font-size:15px">Continue with Google</div>
+    <p style="text-align:center;font-size:13px;margin-top:28px"><span class="muted">New here?</span> <span style="color:#853fac;font-weight:600">Create an account</span></p>
+  </div>
+</div>
+
+<div class="scr" data-s="feed">
+  <div class="pad" style="padding-left:18px;padding-right:18px">
+    <p style="font-size:26px;font-weight:700;color:#2c0442">Questions</p>
+    <p class="muted" style="font-size:13px;margin:4px 0 14px">Answered by verified professionals</p>
+    <div style="display:flex;gap:6px;margin-bottom:14px;overflow-x:auto">
+      <span style="font-size:12px;padding:7px 16px;border-radius:999px;background:#510a79;color:#fff;white-space:nowrap">All</span>
+      <span style="font-size:12px;padding:7px 16px;border-radius:999px;border:1px solid #E2D5EC;color:#8A8693;white-space:nowrap">Career</span>
+      <span style="font-size:12px;padding:7px 16px;border-radius:999px;border:1px solid #E2D5EC;color:#8A8693;white-space:nowrap">Health</span>
+      <span style="font-size:12px;padding:7px 16px;border-radius:999px;border:1px solid #E2D5EC;color:#8A8693;white-space:nowrap">Business</span>
+    </div>
+    <div class="card hot" data-go="video" style="padding:14px;margin-bottom:12px">
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px"><div class="av" style="width:32px;height:32px;font-size:12px">MS</div><span style="font-size:13px;font-weight:600">Michelle S.</span><span class="muted" style="font-size:12px">· 2h</span></div>
+      <p style="font-size:15px;line-height:1.45;margin:0 0 11px">How do I start helping people with their problems professionally?</p>
+      <span style="font-size:12px;color:#510a79;background:#F3E9FA;padding:6px 12px;border-radius:999px">▶ 3 video answers · tap to watch</span>
+    </div>
+    <div class="card hot" data-go="video" style="padding:14px;margin-bottom:12px">
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px"><div class="av" style="width:32px;height:32px;font-size:12px">JT</div><span style="font-size:13px;font-weight:600">Jordan T.</span><span class="muted" style="font-size:12px">· 5h</span></div>
+      <p style="font-size:15px;line-height:1.45;margin:0 0 11px">I get nervous talking in front of others — how do I share my story?</p>
+      <span style="font-size:12px;color:#853fac;background:#F3E9FA;padding:6px 12px;border-radius:999px">Awaiting answer</span>
+    </div>
+    <div class="card" style="padding:12px 14px;display:flex;gap:11px;align-items:center">
+      <div class="av" style="width:38px;height:38px;font-size:13px">SS</div>
+      <div style="flex:1"><span style="font-size:13px;font-weight:600">Sarah Smith</span> <span class="vb">✓</span><br><span class="muted" style="font-size:12px">Product manager · 4.5 ★</span></div>
+      <span class="hot" data-go="profile" style="font-size:13px;color:#fff;background:#510a79;padding:9px 18px;border-radius:999px;font-weight:600">Book</span>
+    </div>
+  </div>
+  <div class="bnav">
+    <svg viewBox="0 0 24 24" style="stroke:#510a79"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/></svg>
+    <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M21 21l-6 -6"/></svg>
+    <span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+    <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/></svg>
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></svg>
+  </div>
+</div>
+
+<div class="scr" data-s="video" style="background:#1C0230">
+  <div style="position:absolute;inset:0;bottom:58px;background:#2c0442;display:flex;align-items:center;justify-content:center;font-size:44px;color:#510a79">&#9654;</div>
+  <div style="position:absolute;top:calc(18px + env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:center;gap:18px;font-size:14px"><span style="color:#B89CD1">Following</span><span style="color:#fff;font-weight:600;border-bottom:2px solid #cc6ce5;padding-bottom:3px">For you</span><span style="color:#B89CD1">Q&amp;A</span></div>
+  <div style="position:absolute;right:12px;bottom:150px;display:flex;flex-direction:column;gap:20px;text-align:center;color:#fff;font-size:11px">
+    <span style="font-size:24px">♡<br><span style="font-size:11px">1.2k</span></span>
+    <span style="font-size:24px">💬<br><span style="font-size:11px">86</span></span>
+    <span style="font-size:24px">🔖<br><span style="font-size:11px">214</span></span>
+    <span style="font-size:24px">↗<br><span style="font-size:11px">Share</span></span>
+  </div>
+  <div style="position:absolute;left:16px;right:70px;bottom:80px;color:#fff">
+    <div class="hot" data-go="profile" style="display:flex;align-items:center;gap:9px;margin-bottom:9px"><div class="av" style="width:32px;height:32px;font-size:12px">AB</div><span style="font-size:14px;font-weight:600">Dr. Asher Browne</span><span class="vb" style="background:#1fc604">✓</span><span style="font-size:12px;border:1px solid #cc6ce5;border-radius:999px;padding:3px 12px">Follow</span></div>
+    <p style="font-size:13px;line-height:1.45;margin:0 0 9px;color:rgba(255,255,255,0.92)">Answering: "How do I help people with their problems without burning out?"</p>
+    <span style="font-size:11px;color:#d8aeef;background:rgba(133,63,172,0.4);padding:4px 12px;border-radius:999px">Career coaching</span>
+  </div>
+  <div class="bnav" style="background:#1C0230;border-top-color:#510a79">
+    <svg viewBox="0 0 24 24" class="hot" data-go="feed" style="stroke:#fff"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/></svg>
+    <svg viewBox="0 0 24 24" style="stroke:#8E6AA8"><circle cx="10" cy="10" r="7"/><path d="M21 21l-6 -6"/></svg>
+    <span class="plus" style="background:#cc6ce5"><svg viewBox="0 0 24 24" style="stroke:#2c0442"><path d="M12 5v14M5 12h14"/></svg></span>
+    <svg viewBox="0 0 24 24" style="stroke:#8E6AA8"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/></svg>
+    <svg viewBox="0 0 24 24" style="stroke:#8E6AA8"><circle cx="12" cy="7" r="4"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></svg>
+  </div>
+</div>
+
+<div class="scr" data-s="profile">
+  <div class="back hot" data-go="feed">‹</div>
+  <p class="ttl">Profile</p>
+  <div style="display:flex;justify-content:center;margin-top:18px"><div class="av" style="width:84px;height:84px;font-size:28px">SS</div></div>
+  <p style="text-align:center;font-size:20px;font-weight:700;color:#2c0442;margin-top:12px">Sarah Smith <span class="vb">✓</span></p>
+  <p class="muted" style="text-align:center;font-size:13px;margin:4px 0 18px">Product manager at Apple · Nashville</p>
+  <div class="card" style="margin:0 20px;display:flex;padding:14px 0;text-align:center">
+    <div style="flex:1"><b style="font-size:17px;color:#2c0442">8 yrs</b><br><span class="muted" style="font-size:11px">Experience</span></div>
+    <div style="flex:1;border-left:1px solid #E2D5EC;border-right:1px solid #E2D5EC"><b style="font-size:17px;color:#2c0442">4.5 ★</b><br><span class="muted" style="font-size:11px">23 reviews</span></div>
+    <div style="flex:1"><b style="font-size:17px;color:#2c0442">$40</b><br><span class="muted" style="font-size:11px">Per session</span></div>
+  </div>
+  <p style="font-size:15px;font-weight:600;margin:20px 20px 8px">About</p>
+  <p class="muted" style="font-size:14px;line-height:1.55;margin:0 20px">Self-employed business guide with 20+ years of management and project experience, helping small businesses highlight their strengths.</p>
+  <p style="font-size:15px;font-weight:600;margin:18px 20px 8px">Availability</p>
+  <div class="card" style="margin:0 20px;padding:14px 16px;font-size:14px">📅 Mon – Fri · 9:00 AM – 7:00 PM</div>
+  <div style="position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #E2D5EC;padding:14px 20px calc(14px + env(safe-area-inset-bottom));display:flex;gap:11px">
+    <div class="ghost" style="flex:1">Message</div>
+    <div class="cta hot" data-go="schedule" style="flex:1.2">Book session</div>
+  </div>
+</div>
+
+<div class="scr" data-s="schedule">
+  <div class="back hot" data-go="profile">‹</div>
+  <p class="ttl">Schedule session</p>
+  <div class="card" style="margin:16px 20px 0;padding:16px">
+    <p style="text-align:center;font-size:15px;font-weight:600;margin-bottom:14px">August 2026</p>
+    <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:12px;color:#8A8693">
+      <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+      <span style="color:#1a1a1a;padding:8px 0">16</span><span style="background:#510a79;color:#fff;border-radius:50%;padding:8px 0">17</span><span style="color:#1a1a1a;padding:8px 0">18</span><span style="color:#1a1a1a;padding:8px 0">19</span><span style="color:#1a1a1a;padding:8px 0">20</span><span style="color:#1a1a1a;padding:8px 0">21</span><span style="color:#1a1a1a;padding:8px 0">22</span>
+    </div>
+  </div>
+  <p style="font-size:15px;font-weight:600;margin:20px 20px 10px">Available time slots</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 20px">
+    <span style="background:#510a79;color:#fff;border-radius:999px;text-align:center;font-size:14px;padding:13px 0;font-weight:600">1:00 PM</span>
+    <span class="card" style="text-align:center;font-size:14px;padding:13px 0;border-radius:999px">3:00 PM</span>
+    <span class="card" style="text-align:center;font-size:14px;padding:13px 0;border-radius:999px">6:00 PM</span>
+    <span class="card" style="text-align:center;font-size:14px;padding:13px 0;border-radius:999px">12:00 PM</span>
+  </div>
+  <div style="position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));left:20px;right:20px"><div class="cta hot" data-go="payment">Continue</div></div>
+</div>
+
+<div class="scr" data-s="payment">
+  <div class="back hot" data-go="schedule">‹</div>
+  <p class="ttl">Secure payment 🔒</p>
+  <div class="card" style="margin:16px 20px 0;padding:16px;font-size:14px">
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px"><span class="muted">Mentor fee</span><span>$1,500</span></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px"><span class="muted">Tax</span><span>$150</span></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:12px"><span class="muted">Discount</span><span style="color:#179203">−$20</span></div>
+    <div style="display:flex;justify-content:space-between;border-top:1px solid #E2D5EC;padding-top:12px;font-weight:700;font-size:16px;color:#2c0442"><span>Total</span><span>$1,630</span></div>
+  </div>
+  <p style="font-size:15px;font-weight:600;margin:18px 20px 10px">Payment method</p>
+  <div class="card" style="margin:0 20px 10px;padding:14px 16px;font-size:14px;border-color:#510a79;border-width:1.5px">◉ Credit / debit card</div>
+  <div class="card" style="margin:0 20px 10px;padding:14px 16px;font-size:14px;color:#8A8693">○ Apple Pay</div>
+  <div class="card" style="margin:0 20px;padding:14px 16px;font-size:14px;color:#8A8693">○ Google Pay</div>
+  <div style="position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));left:20px;right:20px"><div class="cta hot" data-go="confirmed">Pay $1,630</div></div>
+</div>
+
+<div class="scr" data-s="confirmed">
+  <div style="display:flex;justify-content:center;margin-top:20vh"><div style="width:88px;height:88px;border-radius:50%;background:#E7F6E5;display:flex;align-items:center;justify-content:center;font-size:40px;color:#179203">✓</div></div>
+  <p style="text-align:center;font-size:22px;font-weight:700;color:#2c0442;margin:20px 0 5px">Session booked!</p>
+  <p class="muted" style="text-align:center;font-size:14px;margin-bottom:22px">You're confirmed with Sarah Smith</p>
+  <div class="card" style="margin:0 20px;padding:16px;font-size:14px">
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px"><span class="muted">Date</span><span>Sun, Aug 17</span></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px"><span class="muted">Time</span><span>1:00 – 1:30 PM</span></div>
+    <div style="display:flex;justify-content:space-between;border-top:1px solid #E2D5EC;padding-top:10px;font-weight:700;color:#2c0442"><span>Paid</span><span>$1,630</span></div>
+  </div>
+  <div style="position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));left:20px;right:20px">
+    <div class="ghost" style="margin-bottom:10px">Add to calendar</div>
+    <div class="cta hot" data-go="feed">Done</div>
+  </div>
+</div>
+
+<script>
+const app=document.getElementById('app');
+const screens=[...app.querySelectorAll('.scr')];
+function show(id){screens.forEach(s=>s.classList.toggle('on',s.dataset.s===id))}
+app.addEventListener('click',e=>{const h=e.target.closest('.hot');if(h&&h.dataset.go)show(h.dataset.go)});
+</script>
+</div>
+</body>
+</html>
